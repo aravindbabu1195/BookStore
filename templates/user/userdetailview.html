@@ -1,0 +1,20 @@
+{% extends 'user/userindex.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="card" style="width: 18rem;">
+  <img src="{{book.image.url}}">
+  <div class="card-body">
+    <h5 class="card-title">Book Details</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary">{{ book.title }}</h6>
+    <p class="card-text">Price : {{ book.price }}.</p>
+    <p class="card-text">Author : {{ book.author.name }}</p>
+    <p class="card-text">Quantity : {{ book.quantity }}</p>
+    <a href="{% url 'userapp:userlist' %}" class="btn btn-primary">Main Page</a>
+
+  </div>
+</div>
+
+
+{% endblock %}

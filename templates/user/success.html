@@ -1,0 +1,9 @@
+{% extends 'user/userindex.html' %}
+{% load static %}
+
+{% block content %}
+
+<h2>Success payment Done</h2>
+    <td><a href="{% url 'userapp:userlist' %}" class="btn btn-primary">Home</a></td>
+
+{% endblock %}

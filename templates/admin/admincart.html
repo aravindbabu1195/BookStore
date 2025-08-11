@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+{% if not cart_items %}
+<p>Your cart is empty !</p>
+{% else %}
+<table class="table">
+
+  <thead>
+      <tr>
+    <th scope="col">Book Name</th>
+    <th scope="col">Book Price</th>
+
+    <th scope="col">Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+{% for item in cart_items %}
+<tr>
+  <th scope="row">{{ forloop.counter }}</th>
+  <td>{{ item.book.title }}</td>
+  <td>{{ item.book.price }}</td>
+  <td><a href="{% url 'userapp:removecart' item.id %}" class="btn btn-primary">Remove</a></td>
+
+  {% if item.quantity <= item.book.quantity %}
+    <td><a href="{% url 'userapp:decrease' item.id %}" class="btn btn-success">Decrease</a></td>
+  {% endif %}
+
+  <td><input type="number" name="quantity" value="{{ item.quantity }}"> Quantity</td>
+  <td><a href="{% url 'userapp:increase' item.id %}" class="btn btn-danger">Increase</a></td>
+</tr>
+{% endfor %}
+  </tbody>
+</table>
+
+
+{% endif %}
+
+<br/>
+<form method="post" action="#">
+  {% csrf_token %}
+<div class="card" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">Book paymeny</h5>
+    <h6 class="card-subtitle mb-2 text-body-secondary">Total Product : {{ total_items }}</h6>
+    <p class="card-text">Total Price : {{ total_price }}.</p>
+    <a href="{% url 'userapp:userlist' %}" class="btn btn-primary">Main Page</a>
+    <button id="checkout-button" type="submit"  class="btn btn-primary">Check out</button>
+  </div>
+</div>
+</form>
+</body>
+</html>
